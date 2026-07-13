@@ -1,0 +1,25 @@
+name: MATLAB tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: matlab-actions/setup-matlab@v3
+        with:
+          products: >
+            Image_Processing_Toolbox
+            Computer_Vision_Toolbox
+            Statistics_and_Machine_Learning_Toolbox
+      - uses: matlab-actions/run-tests@v3
+        with:
+          source-folder: src
+          select-by-folder: tests

@@ -1,0 +1,7 @@
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+*.m text eol=lf
+*.md text eol=lf
+*.mat binary
+*.pdf binary

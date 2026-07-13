@@ -1,0 +1,38 @@
+# --- Training data (never distribute) ---
+data/
+Imagenes/
+dataset_training/
+*.jpg
+*.jpeg
+*.png
+!examples/
+!examples/images/
+!examples/images/*.jpg
+!docs/**
+
+# --- MATLAB artefacts ---
+*.mat
+!models/
+!models/README.md
+!models/trainedModelMatriculas.mat
+!models/trainedModel_OCR.mat
+
+# --- MATLAB session artefacts ---
+*.asv
+*.autosave
+*.m~
+slprj/
+*.mat.bak
+
+# Generated demo output
+results/*
+!results/README.md
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- IDE ---
+.idea/
+.vscode/
+*.iml
