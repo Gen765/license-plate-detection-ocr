@@ -8,6 +8,8 @@ dataset_training/
 !examples/
 !examples/images/
 !examples/images/*.jpg
+
+# Documentation assets selected for publication
 !docs/**
 
 # --- MATLAB artefacts ---

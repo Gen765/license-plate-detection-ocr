@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-    I[Authorised image] --> P[Greyscale and smoothing]
+    I[Input image] --> P[Grayscale and smoothing]
     P --> R[Gradient and morphology proposals]
     R --> F[Geometric filters]
     F --> H1[Plate HOG]

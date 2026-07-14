@@ -1,97 +1,145 @@
-# License Plate Detection & OCR
+# 🚗 License Plate Detection & OCR
 
-MATLAB pipeline for detecting a European-style licence-plate region in a
-still image and recognising its segmented characters. It combines classical
-image processing, HOG descriptors and two exported machine-learning models.
+![MATLAB R2024a+](https://img.shields.io/badge/MATLAB-R2024a%2B-e16737)
+[![MATLAB tests](https://github.com/Gen765/license-plate-detection-ocr/actions/workflows/matlab-tests.yml/badge.svg)](https://github.com/Gen765/license-plate-detection-ocr/actions/workflows/matlab-tests.yml)
+![Computer vision](https://img.shields.io/badge/computer%20vision-HOG%20%2B%20classical%20CV-5c6ac4)
 
-> Academic team project by Genís Verge Martín and Àlex.
+A MATLAB pipeline that finds a European-style license plate in a still image,
+segments its characters and turns them into text. It uses classical image
+processing and HOG features with two trained classifiers rather than a deep
+learning detector.
 
-## What is included
+## 🖼️ Sample inputs
 
-- `src/`: ROI generation, scoring, segmentation, OCR and batch orchestration;
-- `models/`: the two authorised exported classifiers;
-- `examples/images/`: five authorised demonstration images;
-- `tests/`: model-independent MATLAB unit tests;
-- `results/`: generated CSV and diagnostic images (ignored by Git).
+The repository includes five images for running the demo. Generated plate crops,
+character diagnostics and CSV results are written locally under `results/`.
 
-The complete training dataset and academic report are deliberately excluded.
+| Full vehicle view | Close plate view |
+| :---: | :---: |
+| <img src="examples/images/eu1.jpg" alt="Sample vehicle image" width="420"> | <img src="examples/images/eu4.jpg" alt="Sample close license plate image" width="420"> |
 
-## Pipeline
+## 🧠 Processing pipeline
 
-1. Convert to greyscale and smooth with a Gaussian filter.
-2. Generate candidate regions from Sobel gradients, adaptive thresholding and
-   morphology.
-3. Filter candidates geometrically and score their HOG descriptors.
-4. Segment character blobs with adaptive thresholding and geometry filters.
-5. classify character HOG descriptors and concatenate their labels.
-6. Write a status, score and recognised text to `results/results.csv` and save
-   one diagnostic PNG per input.
+```mermaid
+flowchart LR
+    A[Input image] --> B[ROI generation]
+    B --> C[Geometric filters]
+    C --> D[Plate HOG classifier]
+    D --> E[Character segmentation]
+    E --> F[Character HOG classifier]
+    F --> G[Text, CSV and diagnostic PNG]
+```
 
-See [`docs/architecture.md`](docs/architecture.md) for the detailed flow.
+1. Convert the image to grayscale and smooth it with a Gaussian filter.
+2. Build candidate regions from Sobel gradients, adaptive thresholding and
+   morphological operations.
+3. Filter candidates by geometry and score their HOG descriptors.
+4. Segment likely character blobs inside the best candidate.
+5. Classify each character and join the labels.
+6. Save the status, score and recognized text, plus a diagnostic image.
 
-## Requirements
+The detailed flow is in [`docs/architecture.md`](docs/architecture.md).
 
-- MATLAB R2024a or newer (the release workflow uses the current hosted MATLAB);
-- Image Processing Toolbox;
-- Computer Vision Toolbox;
-- Statistics and Machine Learning Toolbox.
+## 📊 Original experiments
 
-## Demo
+Selected experiment screenshots are kept under
+[`docs/images/experiments/`](docs/images/experiments/). They cover model
+selection, validation confusion matrices and character-segmentation runs. The
+97.2% figure belongs only to validation of the HOG plate-candidate classifier;
+it is not the end-to-end accuracy of the complete OCR pipeline.
 
-Open the repository in MATLAB or MATLAB Online and run:
+| HOG validation | Fourier validation |
+| :---: | :---: |
+| <img src="docs/images/experiments/hog-validation-confusion-matrix.png" alt="HOG validation confusion matrix" width="420"> | <img src="docs/images/experiments/fourier-validation-confusion-matrix.png" alt="Fourier validation confusion matrix" width="420"> |
+
+### End-to-end evaluation
+
+The original project report evaluates the complete pipeline separately:
+
+| Metric | Reported result |
+| --- | ---: |
+| Images evaluated | 108 |
+| Plate region detected | 107/108 (99.07%) |
+| IoU ≥ 0.50 | approximately 88% |
+| Exact full plate | 36/108 (33.33%) |
+| Exact full plate, treating `0` and `O` as equivalent | 47.22% |
+| Mean Levenshtein distance | 1.65 |
+| Matching output length | 75% |
+
+See [`docs/experiments.md`](docs/experiments.md) for the interpretation and
+segmentation examples. The
+[`original project report`](docs/original-project-report-ca.pdf) is available
+in Catalan.
+
+### Repository structure
+
+- `src/`: plate detection, scoring, segmentation, OCR and batch processing.
+- `models/`: the two exported MATLAB classifiers.
+- `examples/images/`: five sample images for the demo.
+- `docs/images/experiments/`: selected model-validation and segmentation screenshots.
+- `tests/`: model-independent MATLAB unit tests.
+- `results/`: generated CSV reports and diagnostic images.
+- `docs/original-project-report-ca.pdf`: the original project report in Catalan.
+
+Only `results/README.md` is tracked inside `results/`; newly generated outputs
+stay local. The selected experiment screenshots are versioned separately.
+
+## 👨‍💻 Team contribution
+
+This was a two-person team project. I trained the plate-candidate classifier,
+while my teammate trained the character classifier. Both models
+and the sample images are included with the contributors' permission. The
+original report and selected experiment screenshots are also published with my
+teammate's permission and under conditions that allow these images to be
+redistributed.
+
+## 🚀 Run the demo
+
+The project requires MATLAB R2024a or newer with the Image Processing,
+Computer Vision, and Statistics and Machine Learning toolboxes.
 
 ```matlab
 run_demo
 ```
 
-The launcher derives all paths with `mfilename('fullpath')` and `fullfile`, so
-it works from any current directory. The demo processes all five examples,
-does not pause for input, and creates `results/results.csv` plus diagnostic
-PNGs.
+The demo processes the five samples and writes `results/results.csv` and one
+diagnostic PNG per image. Paths are resolved from the repository root.
 
-## Batch mode
+For a different image folder:
 
 ```matlab
 addpath('src')
-results = run_batch('path/to/authorised/images', 'path/to/output', false)
+results = run_batch('path/to/images', 'path/to/output', false)
 ```
 
-Supported input extensions are JPG, JPEG and PNG. A no-detection case is
-recorded as `no_plate_detected`; it does not crash downstream segmentation.
-Only process images you are authorised to use.
+JPG, JPEG and PNG inputs are supported. A missing plate is recorded as
+`no_plate_detected`, and batch processing continues.
 
-## Tests
+## 🧪 Tests
 
 ```matlab
 results = runtests('tests');
 assertSuccess(results);
 ```
 
-The tests verify portable paths, included artefacts and safe handling of an
-empty candidate set. GitHub Actions runs them with MathWorks' hosted actions.
-End-to-end model quality still requires executing `run_demo` in MATLAB.
+The tests cover portable paths, required files and the empty-candidate case.
+End-to-end inference still needs MATLAB and the trained models.
 
-## Models and authorship
+### Dataset and limitations
 
-- `trainedModelMatriculas.mat`: trained by Genís Verge Martín.
-- `trainedModel_OCR.mat`: trained by Àlex.
+The original training dataset is not included because it cannot be
+redistributed. Model filenames and expected variables are documented in
+[`models/README.md`](models/README.md).
 
-Both files and the example images are published with permission. A structural
-inspection found only each exported classifier and the MATLAB function
-workspace required by its prediction function; no image dataset is exposed as
-a top-level variable. Details are in [`models/README.md`](models/README.md).
+The detector is tuned for horizontally elongated plates, processes one image
+at a time and has not been evaluated on a large labelled test set. The five
+sample images are examples, not an accuracy benchmark.
 
-## Verification and limitations
+## 💡 What I learned
 
-The source, paths, empty-detection behavior and test structure have been
-reviewed. This environment has no local MATLAB runtime, so end-to-end
-inference results are not claimed until `run_demo` completes in MATLAB Online.
-The geometry is tuned for horizontally elongated plates, recognition is
-image-by-image, and no accuracy metric is claimed from the five demo images.
+- How morphology and geometry can reduce a large set of candidate regions.
+- How HOG features can support both plate and character classification.
+- How segmentation errors propagate into the final OCR result.
 
-## Licence and third-party components
-
-Publication permission does not by itself establish permission to relicense
-all team work, so no blanket open-source licence is asserted. MATLAB and its
-toolboxes are proprietary dependencies. See
+MATLAB and its toolboxes are third-party proprietary dependencies; see
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

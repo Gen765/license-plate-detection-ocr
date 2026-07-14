@@ -1,4 +1,4 @@
-%RUN_DEMO Run the authorised example set and save reproducible outputs.
+%RUN_DEMO Process the included sample images and save the outputs.
 % This script can be launched from any working directory. It never pauses.
 
 projectRoot = fileparts(mfilename('fullpath'));
