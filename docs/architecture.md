@@ -1,22 +1,12 @@
 # Architecture
 
-```mermaid
-flowchart LR
-    I[Input image] --> P[Grayscale and smoothing]
-    P --> R[Gradient and morphology proposals]
-    R --> F[Geometric filters]
-    F --> H1[Plate HOG]
-    M1[(Plate model)] --> S[Candidate score]
-    H1 --> S
-    S --> B{Candidate found?}
-    B -- No --> N[no_plate_detected]
-    B -- Yes --> C[Character segmentation]
-    C --> G[Blob geometry filters]
-    G --> H2[Character HOG]
-    M2[(OCR model)] --> X[Character classes]
-    H2 --> X
-    X --> T[CSV and diagnostic PNG]
-```
+<p align="center">
+  <img
+    src="images/diagrams/ocr-pipeline.svg"
+    alt="OCR pipeline from preprocessing and plate candidate scoring through character segmentation and recognition"
+    width="760"
+  >
+</p>
 
 `run_demo.m` locates the project root and calls `run_batch.m`. The batch
 function validates models and inputs, loads each classifier by its explicit

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 670" role="img" aria-labelledby="title desc">
+  <title id="title">License plate detection and OCR pipeline</title>
+  <desc id="desc">An input image is preprocessed, converted into plate candidates, scored by a HOG classifier, segmented into characters and recognized into text and diagnostic outputs.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <g fill="none" stroke="#475569" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)">
+      <path d="M350 88 V112"/>
+      <path d="M350 180 V204"/>
+      <path d="M350 272 V296"/>
+      <path d="M350 364 V388"/>
+      <path d="M350 456 V480"/>
+      <path d="M350 548 V572"/>
+    </g>
+
+    <rect x="125" y="20" width="450" height="68" rx="14" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+    <text x="350" y="50" fill="#0f172a" font-size="19" font-weight="700">Input image</text>
+    <text x="350" y="72" fill="#334155" font-size="14">JPG, JPEG or PNG</text>
+
+    <rect x="125" y="112" width="450" height="68" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    <text x="350" y="142" fill="#0f172a" font-size="19" font-weight="700">Preprocess and propose regions</text>
+    <text x="350" y="164" fill="#334155" font-size="14">grayscale, smoothing, gradients and morphology</text>
+
+    <rect x="125" y="204" width="450" height="68" rx="14" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    <text x="350" y="234" fill="#0f172a" font-size="19" font-weight="700">Filter candidate geometry</text>
+    <text x="350" y="256" fill="#334155" font-size="14">discard regions with implausible plate proportions</text>
+
+    <rect x="125" y="296" width="450" height="68" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="350" y="326" fill="#0f172a" font-size="19" font-weight="700">Score plate HOG descriptors</text>
+    <text x="350" y="348" fill="#334155" font-size="14">no candidate → no_plate_detected</text>
+
+    <rect x="125" y="388" width="450" height="68" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="350" y="418" fill="#0f172a" font-size="19" font-weight="700">Segment character blobs</text>
+    <text x="350" y="440" fill="#334155" font-size="14">thresholding and blob geometry filters</text>
+
+    <rect x="125" y="480" width="450" height="68" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="2"/>
+    <text x="350" y="510" fill="#0f172a" font-size="19" font-weight="700">Classify character HOG descriptors</text>
+    <text x="350" y="532" fill="#334155" font-size="14">join predicted labels into the plate text</text>
+
+    <rect x="125" y="572" width="450" height="68" rx="14" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+    <text x="350" y="602" fill="#0f172a" font-size="19" font-weight="700">Write results</text>
+    <text x="350" y="624" fill="#334155" font-size="14">recognized text, CSV status and diagnostic PNG</text>
+  </g>
+</svg>

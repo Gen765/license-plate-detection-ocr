@@ -20,15 +20,13 @@ character diagnostics and CSV results are written locally under `results/`.
 
 ## 🧠 Processing pipeline
 
-```mermaid
-flowchart LR
-    A[Input image] --> B[ROI generation]
-    B --> C[Geometric filters]
-    C --> D[Plate HOG classifier]
-    D --> E[Character segmentation]
-    E --> F[Character HOG classifier]
-    F --> G[Text, CSV and diagnostic PNG]
-```
+<p align="center">
+  <img
+    src="docs/images/diagrams/ocr-pipeline.svg"
+    alt="OCR pipeline from the input image through plate detection and character recognition to text and diagnostic outputs"
+    width="760"
+  >
+</p>
 
 1. Convert the image to grayscale and smooth it with a Gaussian filter.
 2. Build candidate regions from Sobel gradients, adaptive thresholding and
